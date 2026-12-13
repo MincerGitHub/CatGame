@@ -23,6 +23,7 @@ var result_button: Button
 var finished := false
 var safe_exit_reported := false
 var capturing := false
+var ghost_quiz_pending := false
 var capture_camera: Camera3D
 var capture_lift_tween: Tween
 
@@ -80,7 +81,7 @@ func _ready() -> void:
 		cat.play_escape_taunt(cage_quiz.global_position + Vector3(0.15, 0.08, 1.65))
 	)
 	cat.escape_taunt_finished.connect(cage_quiz.finish_escape_taunt)
-	cage_quiz.failed.connect(func(reason: String): end_game(false, reason))
+	cage_quiz.failed.connect(on_cage_quiz_failed)
 	$Teacher.caught.connect(capture_cat)
 	$Teacher/TeacherVisual.capture_grabbed.connect(lift_captured_cat)
 	$Teacher/TeacherVisual.capture_finished.connect(begin_cage_quiz)
@@ -196,10 +197,11 @@ func play_sound(stream: AudioStream, location: Vector3, volume: float = -5.0) ->
 func emit_noise(location: Vector3, radius: float) -> void:
 	$Teacher.hear(location, radius)
 
-func capture_cat() -> void:
-	if not game_state.match_active or finished or capturing or cage_quiz.active or $Teacher.capture_grace_left > 0:
-		return
+func capture_cat(from_ghost: bool = false) -> bool:
+	if not game_state.match_active or finished or capturing or cage_quiz.active or (not from_ghost and $Teacher.capture_grace_left > 0):
+		return false
 	capturing = true
+	ghost_quiz_pending = from_ghost
 	captured_transform = cat.global_transform
 	captured_visual_rotation = cat.visual.rotation
 	captured_physics_enabled = cat.is_physics_processing()
@@ -220,8 +222,12 @@ func capture_cat() -> void:
 	task_panel.hide()
 	$Teacher.label.hide()
 	$Objectives.hide()
-	show_capture_camera()
-	$Teacher/TeacherVisual.play_capture()
+	if from_ghost:
+		begin_cage_quiz()
+	else:
+		show_capture_camera()
+		$Teacher/TeacherVisual.play_capture()
+	return true
 
 func show_capture_camera() -> void:
 	if capture_camera == null:
@@ -266,7 +272,16 @@ func begin_cage_quiz() -> void:
 	cat.visual.rotation = Vector3.ZERO
 	cage_quiz.start()
 
+func on_cage_quiz_failed(reason: String) -> void:
+	if finished:
+		return
+	if ghost_quiz_pending:
+		get_node("/root/Achievements").unlock("curiosity_killed_cat")
+	ghost_quiz_pending = false
+	end_game(false, reason)
+
 func escape_cage() -> void:
+	ghost_quiz_pending = false
 	cat.global_transform = captured_transform
 	cat.visual.rotation = captured_visual_rotation
 	cat.velocity = Vector3.ZERO

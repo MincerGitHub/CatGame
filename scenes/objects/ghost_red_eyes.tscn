@@ -1,0 +1,30 @@
+[gd_scene format=3]
+[sub_resource type="SphereMesh" id="Eye"]
+radius = 0.026
+height = 0.06
+[sub_resource type="StandardMaterial3D" id="Red"]
+albedo_color = Color(1,0.015,0.01,1)
+emission_enabled = true
+emission = Color(1,0.005,0.002,1)
+emission_energy_multiplier = 5.0
+[node name="RedEyes" type="Node3D"]
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.09,1.49,0.12)
+mesh = SubResource("Eye")
+material_override = SubResource("Red")
+[node name="Glow" type="OmniLight3D" parent="Left"]
+position = Vector3(0,0,0.06)
+light_color = Color(1,0.015,0.005,1)
+light_energy = 0.32
+omni_range = 0.45
+shadow_enabled = true
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.09,1.49,0.12)
+mesh = SubResource("Eye")
+material_override = SubResource("Red")
+[node name="Glow" type="OmniLight3D" parent="Right"]
+position = Vector3(0,0,0.06)
+light_color = Color(1,0.015,0.005,1)
+light_energy = 0.32
+omni_range = 0.45
+shadow_enabled = true

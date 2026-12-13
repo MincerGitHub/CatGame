@@ -3,7 +3,9 @@ extends CharacterBody3D
 signal noise_made(location: Vector3, radius: float)
 signal paw_step_made(landing: bool)
 signal mp_changed(current: float, maximum: float)
+signal checkpoint_blocked
 signal interact_pressed
+var checkpoint_attempt_reported := false
 signal escape_taunt_finished
 
 const NORMAL_SPEED := 3.5
@@ -174,6 +176,16 @@ func _physics_process(delta: float) -> void:
 	var was_grounded := is_on_floor()
 	var before_move := global_position
 	move_and_slide()
+	if not checkpoint_attempt_reported and controls_enabled and direction.x > 0.2:
+		for hit_index in range(get_slide_collision_count()):
+			var hit := get_slide_collision(hit_index)
+			var obstacle := hit.get_collider() as Node
+			if obstacle == null or hit.get_normal().x > -0.3:
+				continue
+			if obstacle.name in [&"InvisibleCorridorBarrier", &"OfficerBody"] and str(obstacle.get_path()).contains("/PoliceCheckpoint/"):
+				checkpoint_attempt_reported = true
+				checkpoint_blocked.emit()
+				break
 	var distance_moved := Vector2(global_position.x - before_move.x, global_position.z - before_move.z).length()
 	var previous_mp := mp
 	if sprinting and distance_moved > 0.005:

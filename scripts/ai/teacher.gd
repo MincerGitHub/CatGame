@@ -2,6 +2,9 @@ extends CharacterBody3D
 
 signal caught
 
+## Temporary test switch; disable to restore the existing patrol and chase.
+@export var testing_frozen: bool = true
+
 var cat: CharacterBody3D
 
 @export_category("教师行为参数")
@@ -239,6 +242,9 @@ func can_see(target: Vector3, require_facing: bool = true) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 func _physics_process(delta: float) -> void:
+	if testing_frozen:
+		velocity = Vector3.ZERO
+		return
 	if not grid.is_in_boundsv(Vector2i.ZERO):
 		return
 	refresh_door_navigation()

@@ -4,6 +4,8 @@ signal achievement_unlocked(id: String)
 
 const SAVE_PATH := "user://achievements.cfg"
 const SAFE_EXIT := "safe_exit"
+const CURIOSITY := "curiosity_killed_cat"
+const ACHIEVEMENT_IDS := [SAFE_EXIT, CURIOSITY]
 const DISPLAY_SECONDS := 7.0
 
 var save_path := SAVE_PATH
@@ -33,20 +35,22 @@ func load_achievements() -> void:
 	unlocked.clear()
 	var data := ConfigFile.new()
 	if data.load(save_path) == OK:
-		unlocked[SAFE_EXIT] = bool(data.get_value("unlocked", SAFE_EXIT, false))
+		for id in ACHIEVEMENT_IDS:
+			unlocked[id] = bool(data.get_value("unlocked", id, false))
 
 func is_unlocked(id: String) -> bool:
 	return bool(unlocked.get(id, false))
 
 func unlock(id: String) -> bool:
-	if id != SAFE_EXIT or is_unlocked(id):
+	if id not in ACHIEVEMENT_IDS or is_unlocked(id):
 		return false
 	unlocked[id] = true
 	var data := ConfigFile.new()
-	data.set_value("unlocked", SAFE_EXIT, true)
+	for achievement_id in ACHIEVEMENT_IDS:
+		data.set_value("unlocked", achievement_id, is_unlocked(achievement_id))
 	if data.save(save_path) != OK:
 		push_warning("Could not save achievement: " + id)
-	show_safe_exit()
+	show_achievement(id)
 	achievement_unlocked.emit(id)
 	return true
 
@@ -135,6 +139,17 @@ func set_reveal(value: float) -> void:
 	layout_notification()
 
 func show_safe_exit() -> void:
+	show_achievement(SAFE_EXIT)
+
+func show_achievement(id: String) -> void:
+	if id == CURIOSITY:
+		icon.texture = preload("res://assets/ui/achievement_curiosity.svg")
+		title.text = "好奇害死猫"
+		detail.text = "遇见幽灵后，没能逃出助教的牢笼。"
+	else:
+		icon.texture = preload("res://assets/ui/achievement_safe_exit.svg")
+		title.text = "安全出口"
+		detail.text = "找到了一条意想不到的出路。"
 	if toast_tween:
 		toast_tween.kill()
 	card.show()

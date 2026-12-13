@@ -25,13 +25,13 @@ func _ready():
 		var title=skeleton.get_bone_name(i)
 		bone_ids[title]=i
 		rest_basis[title]=skeleton.get_bone_global_rest(i).basis.orthonormalized()
-	player=get_parent().get_parent().get_node_or_null("Cat")
+	player=get_tree().current_scene.get_node_or_null("Cat")
 	var hands=load("res://scripts/systems/college_police_hands.gd").new()
 	add_child(hands)
 	hands.build(skeleton,visual)
 func _physics_process(delta):
 	if not is_instance_valid(player):
-		player=get_parent().get_parent().get_node_or_null("Cat")
+		player=get_tree().current_scene.get_node_or_null("Cat")
 		if not player:return
 	var p=player.global_position
 	# Backstop for unusually large movement steps: test the swept crossing, not only the final position.

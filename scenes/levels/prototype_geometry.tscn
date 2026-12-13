@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://dx0coc0emp8ih" path="res://assets/college/materials/pantry_wall_panel.tres" id="5_pkvab"]
 [ext_resource type="Shader" uid="uid://ck0d2box4ukui" path="res://assets/college/materials/tile_skirting.gdshader" id="5_poy5y"]
 [ext_resource type="Script" uid="uid://bhdabkre3hlik" path="res://scripts/systems/college_door.gd" id="6_1bx2v"]
+[ext_resource type="PackedScene" uid="uid://17w5d60cixvd" path="res://scenes/levels/cat_secret_tunnel.tscn" id="6_xsgd7"]
 [ext_resource type="Shader" uid="uid://bo5pstj5pj6p2" path="res://assets/college/materials/door_wood.gdshader" id="7_wc2lb"]
 [ext_resource type="PackedScene" uid="uid://c8tuiqp4eig6y" path="res://assets/models/茶水间桌椅/桌子.glb" id="8_7k430"]
 [ext_resource type="PackedScene" uid="uid://ch7r0ltnuy7bi" path="res://assets/models/二楼楼梯间/二楼楼梯间.glb" id="8_i4e8f"]
@@ -79,6 +80,7 @@
 [ext_resource type="PackedScene" uid="uid://en15df4v46m3" path="res://assets/models/门口竖显示屏/门口竖显示屏.glb" id="77_phrxr"]
 [ext_resource type="PackedScene" uid="uid://dlam1lpspcl77" path="res://assets/models/门口高植物/门口高植物.glb" id="78_tys62"]
 [ext_resource type="PackedScene" uid="uid://dxlb8l1jgw4s" path="res://assets/models/消火栓/消火栓.glb" id="79_qgb4j"]
+[ext_resource type="PackedScene" path="res://scenes/objects/mysterious_letter.tscn" id="81_i4e8f"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -1509,11 +1511,18 @@ size = Vector3(48.765022, 4, 0.2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_7eb4x"]
 size = Vector3(49.25856, 4, 0.2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_sjxqv"]
-size = Vector3(46.44719, 4, 0.2)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_eqrcg"]
 size = Vector3(49.933334, 4, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4e8f"]
+albedo_color = Color(0.18, 0.2, 0.21, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_phrxr"]
+size = Vector3(0.8, 0.24, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gsvk5"]
+size = Vector3(0.8, 0.24, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_iaj2b"]
 size = Vector3(1.6194595, 4, 0.2)
@@ -12792,9 +12801,6 @@ size = Vector3(0.52, 0.22, 0.022)
 [sub_resource type="BoxShape3D" id="BoxShape3D_6810m"]
 size = Vector3(0.37, 0.25, 0.03)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_gsvk5"]
-size = Vector3(0.616808, 0.884114, 0.560992)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhxet"]
 size = Vector3(0.8798494, 0.7554483, 0.5265782)
 
@@ -15474,12 +15480,43 @@ shape = SubResource("BoxShape3D_7eb4x")
 [node name="@MeshInstance3D@301" type="MeshInstance3D" parent="Walls" unique_id=1520314682]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.059288, 2, 16.86937)
 material_override = SubResource("ShaderMaterial_7525o")
-mesh = SubResource("BoxMesh_sjxqv")
 
 [node name="@StaticBody3D@302" type="StaticBody3D" parent="Walls/@MeshInstance3D@301" unique_id=432975879]
 
 [node name="@CollisionShape3D@303" type="CollisionShape3D" parent="Walls/@MeshInstance3D@301/@StaticBody3D@302" unique_id=1260785044]
 shape = SubResource("BoxShape3D_eqrcg")
+disabled = true
+
+[node name="SecretTunnel" parent="Walls/@MeshInstance3D@301" unique_id=223045243 instance=ExtResource("6_xsgd7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.409288, -2, 0)
+
+[node name="SecretDoorThreshold" type="MeshInstance3D" parent="Walls/@MeshInstance3D@301" unique_id=221213097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, -19.409288, -2.12, 0)
+material_override = SubResource("StandardMaterial3D_i4e8f")
+mesh = SubResource("BoxMesh_phrxr")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath("../SecretDoorThresholdCollider"),
+"collision": NodePath("../SecretDoorThresholdCollider/CollisionShape3D"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="SecretDoorThresholdCollider" type="StaticBody3D" parent="Walls/@MeshInstance3D@301" unique_id=1968813622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.409288, -2.12, 0)
+metadata/_godot_ai_physics_v1 = {
+"collision": NodePath("CollisionShape3D"),
+"source": NodePath("../SecretDoorThreshold"),
+"version": 1,
+"wrapped": false
+}
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/@MeshInstance3D@301/SecretDoorThresholdCollider" unique_id=500573182]
+shape = SubResource("BoxShape3D_gsvk5")
+metadata/_godot_ai_physics_v1 = {
+"body": NodePath(".."),
+"source": NodePath("../../SecretDoorThreshold"),
+"version": 1
+}
 
 [node name="@MeshInstance3D@304" type="MeshInstance3D" parent="Walls" unique_id=1963009969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.147926, 2, 5.398198)
@@ -26029,6 +26066,7 @@ mesh = SubResource("BoxMesh_6tbg5")
 [node name="WoodDoor_23" type="Node3D" parent="WoodDoors" unique_id=2108118904]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -48.988647, 0, 5.618198)
 script = ExtResource("6_1bx2v")
+locked = true
 metadata/source_threshold = "Doors/@MeshInstance3D@310"
 metadata/front_direction = Vector3(0, 0, -1)
 metadata/recess_depth = 0.22
@@ -27285,6 +27323,7 @@ mesh = SubResource("BoxMesh_xnj85")
 [node name="WoodDoor_32" type="Node3D" parent="WoodDoors" unique_id=1324575386]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56.90108, 0, 27.530811)
 script = ExtResource("6_1bx2v")
+locked = true
 metadata/source_threshold = "Doors/@MeshInstance3D@440"
 metadata/front_direction = Vector3(1, 0, 0)
 metadata/recess_depth = 0.22
@@ -27447,6 +27486,7 @@ mesh = SubResource("BoxMesh_xqiw1")
 [node name="WoodDoor_33" type="Node3D" parent="WoodDoors" unique_id=2007997998]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -56.90108, 0, 35.088287)
 script = ExtResource("6_1bx2v")
+locked = true
 metadata/source_threshold = "Doors/@MeshInstance3D@447"
 metadata/front_direction = Vector3(1, 0, 0)
 metadata/recess_depth = 0.22
@@ -44335,26 +44375,6 @@ shape = SubResource("BoxShape3D_wr3n1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.76, -0.122)
 shape = SubResource("BoxShape3D_neik7")
 
-[node name="LabDesk_Walls" parent="实验室" unique_id=1195474305 instance=ExtResource("61_3aokd")]
-transform = Transform3D(1.62125, 0, 0, 0, 1.1310759, 0, 0, 0, 1.7825567, -14.435822, 7.450581e-09, -5.9614263)
-
-[node name="MeshCollider" type="StaticBody3D" parent="实验室/LabDesk_Walls" unique_id=198238444]
-metadata/_godot_ai_physics_v1 = {
-"collision": NodePath("CollisionShape3D"),
-"source": NodePath("../Mesh"),
-"version": 1,
-"wrapped": false
-}
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="实验室/LabDesk_Walls/MeshCollider" unique_id=460634048]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015213996, 0.442057, 0.065441996)
-shape = SubResource("BoxShape3D_gsvk5")
-metadata/_godot_ai_physics_v1 = {
-"body": NodePath(".."),
-"source": NodePath("../../Mesh"),
-"version": 1
-}
-
 [node name="讲台" parent="实验室" unique_id=265021692 instance=ExtResource("67_lua3b")]
 transform = Transform3D(-0.011292417, 0, 1.4999576, 0, 1.5, 0, -1.4999576, 0, -0.011292417, -58.259693, -1.1175871e-07, 10.085199)
 
@@ -44914,3 +44934,33 @@ metadata/_godot_ai_physics_v1 = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.141079, -1.1175871e-07, 5.9685693)
 
 [node name="CampusWallDetails" parent="." unique_id=1225694533 instance=ExtResource("61_xy6yf")]
+
+[node name="lab_desk_game13" parent="." unique_id=1195474305 instance=ExtResource("61_3aokd")]
+transform = Transform3D(1.62125, 0, 0, 0, 1.1310759, 0, 0, 0, 1.7825567, -14.432723, 7.450581e-09, -5.968083)
+
+[node name="Chair" parent="lab_desk_game13" unique_id=1684121444 instance=ExtResource("65_yd55t")]
+transform = Transform3D(-1.0227654, 0, 8.963563e-08, 0, 0.93437725, 0, -8.1321865e-08, 0, -0.93252987, -0.01613903, 0.0017682281, 0.57294774)
+
+[node name="DeskCollision" parent="lab_desk_game13" unique_id=579974705 instance=ExtResource("71_c53ms")]
+
+[node name="TableTop2" type="CollisionShape3D" parent="lab_desk_game13/DeskCollision" unique_id=1613801422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0.548, 0.065)
+shape = SubResource("BoxShape3D_5qyx1")
+
+[node name="ComputerCabinet2" type="CollisionShape3D" parent="lab_desk_game13/DeskCollision" unique_id=1456325157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, 0.255, 0.09)
+shape = SubResource("BoxShape3D_0usmm")
+
+[node name="LeftSide2" type="CollisionShape3D" parent="lab_desk_game13/DeskCollision" unique_id=493254339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.255, 0.09)
+shape = SubResource("BoxShape3D_jriqn")
+
+[node name="BackBoard2" type="CollisionShape3D" parent="lab_desk_game13/DeskCollision" unique_id=310169671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015, 0.4, -0.1)
+shape = SubResource("BoxShape3D_wr3n1")
+
+[node name="Monitor2" type="CollisionShape3D" parent="lab_desk_game13/DeskCollision" unique_id=1310045513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.76, -0.122)
+shape = SubResource("BoxShape3D_neik7")
+
+[node name="MysteriousLetter" parent="." unique_id=1677283441 instance=ExtResource("81_i4e8f")]
