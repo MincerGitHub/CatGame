@@ -3,7 +3,7 @@ extends CharacterBody3D
 signal caught
 
 ## Temporary test switch; disable to restore the existing patrol and chase.
-@export var testing_frozen: bool = true
+@export var testing_frozen: bool = false
 
 var cat: CharacterBody3D
 
