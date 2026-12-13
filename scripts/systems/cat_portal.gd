@@ -38,13 +38,29 @@ func _build_hud() -> void:
 	panel.offset_top = -130
 	panel.offset_bottom = -62
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.06, 0.09, 0.12, 0.86)
+	style.content_margin_left = 12
+	style.content_margin_right = 12
+	style.content_margin_top = 10
+	style.content_margin_bottom = 10
+	style.set_corner_radius_all(6)
+	panel.add_theme_stylebox_override("panel", style)
 	var rows := VBoxContainer.new()
+	rows.alignment = BoxContainer.ALIGNMENT_CENTER
+	rows.add_theme_constant_override("separation", 6)
+	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(rows)
 	prompt = Label.new()
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rows.add_child(prompt)
 	progress = ProgressBar.new()
-	progress.custom_minimum_size = Vector2(300, 14)
+	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	progress.custom_minimum_size = Vector2(0, 14)
 	progress.max_value = HOLD_SECONDS
 	progress.show_percentage = false
 	rows.add_child(progress)
