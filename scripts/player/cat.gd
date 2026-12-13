@@ -143,9 +143,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED else Input.MOUSE_MODE_CAPTURED
-		elif controls_enabled and event.physical_keycode == KEY_E:
+		if event.physical_keycode == KEY_E:
 			interact_pressed.emit()
 		elif controls_enabled and not hiding and event.physical_keycode == KEY_SPACE and is_on_floor():
 			velocity.y = 4.0

@@ -95,7 +95,12 @@ func run() -> void:
 	check(not music.player.playing, "music remains silent during first half second")
 	await create_timer(0.45).timeout
 	check(music.player.playing and music.player.get_playback_position() >= music.MUSIC_START_SECONDS, "Lacrimosa starts after silence at the intended passage")
+	check(not music.player.stream.loop, "Lacrimosa plays without looping")
+	var floating_cats: Node3D = music.cats
+	var first_cat: Node3D = floating_cats.get_child(0)
+	var initial_position := first_cat.position
 	await tick(25)
+	check(floating_cats.get_parent() == root.get_camera_3d() and first_cat.position != initial_position, "3D cats drift in front of the active camera")
 	check(achievements.is_unlocked("safe_exit") and unlock_count == 1, "fall unlocks safe exit exactly once")
 	check(achievements.card.visible and achievements.title.text == "安全出口", "achievement card displays correct title")
 	var rect: Rect2 = achievements.card.get_global_rect()
@@ -141,6 +146,7 @@ func run() -> void:
 	check(music.player.playing, "music continues after achievement popup dismisses")
 	new_game.return_home("测试返回")
 	await tick(2)
+	check(not new_game.finished and music.cats == null, "returning home clears floating cats without a failure")
 	check(music.context == null and new_game.cat.paw_audio.volume_db == paw_volume, "returning home cancels sequence and restores world audio")
 	await create_timer(0.95).timeout
 	check(not music.player.playing, "returning home fades music out completely")
@@ -153,6 +159,22 @@ func run() -> void:
 	new_game.return_home("延迟期间返回")
 	await create_timer(1.0).timeout
 	check(not music.player.playing and not achievements.card.visible, "leaving during silence cancels pending music and popup")
+
+	# Let the actual recording finish after seeking close to its end.
+	new_game._on_game_started()
+	new_game.cat.global_position = Vector3(0, -3, 0)
+	new_game.cat.velocity = Vector3.DOWN
+	await create_timer(1.0).timeout
+	check(music.player.playing and not new_game.finished, "match remains active while Lacrimosa plays")
+	music.player.seek(music.player.stream.get_length() - 0.2)
+	await create_timer(1.0).timeout
+	check(not music.player.playing and music.cats == null and new_game.cat.paw_audio.volume_db == paw_volume, "natural completion clears cats and restores world audio")
+	check(new_game.finished and not state.match_active and new_game.result_overlay.visible and new_game.result_label.text == "失败", "natural completion opens the failure result")
+	if new_game.finished:
+		var failed_game_id := new_game.get_instance_id()
+		new_game.result_button.pressed.emit()
+		await scene_changed
+		check(current_scene.get_instance_id() != failed_game_id and not state.match_active and current_scene.cat.global_position.y > 4.0, "failure result returns to the cat home")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_path))
 	print("SAFE_EXIT_TEST_FAILURES=", failures)
 	quit(failures)

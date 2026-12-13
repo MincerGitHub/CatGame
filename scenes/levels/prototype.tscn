@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://k7qa2ogc58nb" path="res://scripts/systems/prototype_level.gd" id="1_qq37k"]
 [ext_resource type="PackedScene" uid="uid://dt3uuxcg8cpw2" path="res://scenes/characters/cat.tscn" id="2_dovyc"]
 [ext_resource type="PackedScene" uid="uid://cog4rr1gj74to" path="res://scenes/characters/teacher.tscn" id="3_a1d61"]
-[ext_resource type="PackedScene" uid="uid://do2m780ruylfd" path="res://scenes/levels/prototype_geometry.tscn" id="4_corbn"]
+[ext_resource type="PackedScene" uid="uid://c80pvy40a86gd" path="res://scenes/levels/prototype_geometry.tscn" id="4_corbn"]
 [ext_resource type="PackedScene" uid="uid://dbqcnjlp176sg" path="res://scenes/levels/prototype_objectives.tscn" id="5_js0vw"]
 [ext_resource type="PackedScene" path="res://scenes/levels/teacher_patrol_route.tscn" id="6_patrol"]
+[ext_resource type="PackedScene" path="res://scenes/tools/cat_toy_box/cat_toy_box.tscn" id="7_1qj2g"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_odond"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_js0vw"]
 sky_top_color = Color(0.38, 0.45, 0.55, 1)
@@ -101,28 +103,28 @@ mouse_filter = 2
 layout_mode = 2
 text = "任务"
 
-[node name="mouse" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
+[node name="mouse" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=89949467]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 disabled = true
 text = "1. 鼠标送回猫窝（104）"
 
-[node name="cable" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
+[node name="cable" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=1898423757]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 disabled = true
 text = "2. 找钥匙（西北实验室）"
 
-[node name="repair" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
+[node name="repair" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=936329323]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 disabled = true
 text = "3. 维修教务系统（110）"
 
-[node name="bell" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
+[node name="bell" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=1645975638]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
@@ -138,6 +140,7 @@ offset_left = 20.0
 offset_top = -92.0
 offset_right = 280.0
 offset_bottom = -24.0
+grow_vertical = 0
 mouse_filter = 2
 
 [node name="MPPanel" type="PanelContainer" parent="HUD/MPBarRoot" unique_id=1816750942]
@@ -165,3 +168,12 @@ mouse_filter = 2
 theme_override_styles/fill = SubResource("StyleBoxFlat_pyrxr")
 value = 100.0
 show_percentage = false
+
+[node name="CatToyBox" parent="." unique_id=535850195 instance=ExtResource("7_1qj2g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.822169, 4.302554, 10.143603)
+player_path = NodePath("../Cat")
+start_sign_path = NodePath("../LevelGeometry/RooftopCatHouse/StartSign")
+assistant_path = NodePath("../Teacher")
+
+[node name="PauseMenu" parent="." unique_id=1646614150 instance=ExtResource("8_odond")]
+visible = false

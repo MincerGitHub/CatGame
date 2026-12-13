@@ -9,13 +9,17 @@ var carrying_mouse := false
 var has_server_key := false
 var server_unlocked := false
 
-func begin_match() -> void:
+func reset_match() -> void:
 	completed.clear()
 	carrying_mouse = false
 	has_server_key = false
 	server_unlocked = false
-	match_active = true
+	match_active = false
 	return_reason = ""
+
+func begin_match() -> void:
+	reset_match()
+	match_active = true
 
 func complete_objective(key: String) -> void:
 	if key in OBJECTIVE_KEYS:
