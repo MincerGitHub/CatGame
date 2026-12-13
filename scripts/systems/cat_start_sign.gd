@@ -43,6 +43,9 @@ func _ready() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	prompt = Label.new()
+	prompt.add_theme_color_override("font_color", Color("#fff4d9"))
+	prompt.add_theme_color_override("font_outline_color", Color("#492618"))
+	prompt.add_theme_constant_override("outline_size", 6)
 	layer.add_child(prompt)
 	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt.offset_left = -220

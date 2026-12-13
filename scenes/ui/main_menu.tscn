@@ -1,9 +1,14 @@
 [gd_scene format=3]
 
+[ext_resource type="Theme" path="res://assets/ui/caramel.tres" id="caramel"]
+[ext_resource type="Script" path="res://scripts/ui/jelly_button.gd" id="jelly"]
+[ext_resource type="Texture2D" path="res://assets/ui/paw.svg" id="paw"]
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/ui/cover.jpg" id="2_cover"]
+[ext_resource type="Texture2D" path="res://assets/ui/exit.svg" id="exit"]
+[ext_resource type="Texture2D" path="res://assets/ui/cover.png" id="2_cover"]
 
 [node name="MainMenu" type="Control"]
+theme = ExtResource("caramel")
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,20 +34,25 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 72.0
-offset_top = -192.0
-offset_right = 292.0
-offset_bottom = -72.0
+offset_left = 242.0
+offset_top = -232.0
+offset_right = 462.0
+offset_bottom = -112.0
 grow_vertical = 0
 theme_override_constants/separation = 16
 
 [node name="Start" type="Button" parent="Actions"]
+script = ExtResource("jelly")
+theme_type_variation = &"Primary"
+icon = ExtResource("paw")
 custom_minimum_size = Vector2(220, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "开始游戏"
 
 [node name="Quit" type="Button" parent="Actions"]
+script = ExtResource("jelly")
+icon = ExtResource("exit")
 custom_minimum_size = Vector2(220, 52)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22

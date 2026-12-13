@@ -33,6 +33,9 @@ func setup(level: Node3D) -> void:
 	cat.visual.add_child(mouse_visual)
 	var hud := game.get_node("HUD")
 	prompt = Label.new()
+	prompt.add_theme_color_override("font_color", Color("#fff4d9"))
+	prompt.add_theme_color_override("font_outline_color", Color("#492618"))
+	prompt.add_theme_constant_override("outline_size", 6)
 	prompt.name = "QuestPrompt"
 	prompt.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	prompt.offset_left = -330
@@ -41,8 +44,6 @@ func setup(level: Node3D) -> void:
 	prompt.offset_bottom = -24
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.add_theme_font_size_override("font_size", 22)
-	prompt.add_theme_color_override("font_shadow_color", Color.BLACK)
-	prompt.add_theme_constant_override("shadow_outline_size", 5)
 	prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(prompt)
 	inventory = Label.new()
@@ -54,8 +55,8 @@ func setup(level: Node3D) -> void:
 	inventory.offset_bottom = 48
 	inventory.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inventory.add_theme_font_size_override("font_size", 18)
-	inventory.add_theme_color_override("font_color", Color("#f5db8d"))
-	inventory.add_theme_color_override("font_shadow_color", Color.BLACK)
+	inventory.add_theme_color_override("font_color", Color("#ffda99"))
+	inventory.add_theme_color_override("font_shadow_color", Color("#492618"))
 	inventory.add_theme_constant_override("shadow_outline_size", 4)
 	inventory.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.add_child(inventory)

@@ -67,10 +67,10 @@ func build_notification() -> void:
 	card.visible = false
 	add_child(card)
 	card_style = StyleBoxFlat.new()
-	card_style.bg_color = Color("#171923")
-	card_style.border_color = Color("#343741")
+	card_style.bg_color = Color("#512f21")
+	card_style.border_color = Color("#f9bd78")
 	card_style.set_border_width_all(1)
-	card_style.set_corner_radius_all(2)
+	card_style.set_corner_radius_all(18)
 	card_style.shadow_color = Color(0, 0, 0, 0.4)
 	card_style.shadow_size = 7
 	card_style.shadow_offset = Vector2(0, 3)
@@ -98,8 +98,8 @@ func build_notification() -> void:
 	text_rows.alignment = BoxContainer.ALIGNMENT_CENTER
 	text_rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rows.add_child(text_rows)
-	title = make_label("安全出口", Color("#f5f5f7"))
-	detail = make_label("找到了一条意想不到的出路。", Color("#d1d3dc"))
+	title = make_label("安全出口", Color("#fff7e5"))
+	detail = make_label("找到了一条意想不到的出路。", Color("#ffdfb5"))
 	layout_notification()
 
 func make_label(text: String, color: Color) -> Label:

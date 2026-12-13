@@ -43,16 +43,7 @@ func _ready() -> void:
 	progress.step = 0.01
 	progress.show_percentage = false
 	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var background := StyleBoxFlat.new()
-	background.bg_color = Color("#172735")
-	background.border_color = Color("#bfd6e8")
-	background.set_border_width_all(1)
-	background.set_corner_radius_all(6)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color("#ffae63")
-	fill.set_corner_radius_all(5)
-	progress.add_theme_stylebox_override("background", background)
-	progress.add_theme_stylebox_override("fill", fill)
+	progress.theme = preload("res://assets/ui/caramel.tres")
 	$HUD.add_child(progress)
 	progress.hide()
 	mp_bar.max_value = cat.MAX_MP
@@ -109,14 +100,18 @@ func build_result_ui() -> void:
 	result_overlay.visible = false
 	$HUD.add_child(result_overlay)
 	var background := ColorRect.new()
-	background.color = Color(0, 0, 0, 0.75)
+	background.color = Color(0.14, 0.06, 0.03, 0.62)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	result_overlay.add_child(background)
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	result_overlay.add_child(center)
+	var card := PanelContainer.new()
+	card.theme = preload("res://assets/ui/caramel.tres")
+	center.add_child(card)
 	var layout := VBoxContainer.new()
-	center.add_child(layout)
+	layout.add_theme_constant_override("separation", 18)
+	card.add_child(layout)
 	result_label = Label.new()
 	result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	result_label.add_theme_font_size_override("font_size", 36)
@@ -126,7 +121,9 @@ func build_result_ui() -> void:
 	result_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	result_detail.custom_minimum_size.x = 420
 	layout.add_child(result_detail)
-	result_button = Button.new()
+	result_button = preload("res://scripts/ui/jelly_button.gd").new()
+	result_button.theme_type_variation = &"Primary"
+	result_button.icon = preload("res://assets/ui/paw.svg")
 	result_button.text = "返回猫窝"
 	result_button.custom_minimum_size = Vector2(180, 48)
 	result_button.pressed.connect(func(): return_home("结算返回"))

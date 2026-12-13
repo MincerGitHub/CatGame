@@ -1,96 +1,10 @@
 [gd_scene load_steps=11 format=3]
 
+[ext_resource type="Theme" path="res://assets/ui/caramel.tres" id="caramel"]
+[ext_resource type="Script" path="res://scripts/ui/jelly_button.gd" id="jelly"]
 [ext_resource type="Script" path="res://scenes/tools/cat_editor/cat_editor.gd" id="1_editor"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_background"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_surface"]
-content_margin_left = 14.0
-content_margin_top = 10.0
-content_margin_right = 14.0
-content_margin_bottom = 10.0
-bg_color = Color(0.076, 0.095, 0.091, 0.8)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.86, 0.94, 0.85, 0.28)
-corner_radius_top_left = 13
-corner_radius_top_right = 13
-corner_radius_bottom_right = 13
-corner_radius_bottom_left = 13
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
-bg_color = Color(0.84, 0.94, 0.89, 0.09)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_active"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
-bg_color = Color(0.33, 0.76, 0.60, 0.3)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
-draw_center = false
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.62, 0.93, 0.79, 0.85)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-
-[sub_resource type="Theme" id="Theme_controls"]
-Button/colors/font_color = Color(0.92, 0.96, 0.93, 1)
-Button/colors/font_disabled_color = Color(0.73, 0.8, 0.76, 0.52)
-Button/colors/font_hover_color = Color(0.97, 1, 0.98, 1)
-Button/colors/font_pressed_color = Color(0.96, 1, 0.97, 1)
-Button/styles/disabled = SubResource("StyleBoxFlat_button")
-Button/styles/focus = SubResource("StyleBoxFlat_button_focus")
-Button/styles/hover = SubResource("StyleBoxFlat_button_active")
-Button/styles/normal = SubResource("StyleBoxFlat_button")
-Button/styles/pressed = SubResource("StyleBoxFlat_button_active")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apply"]
-content_margin_left = 10.0
-content_margin_top = 6.0
-content_margin_right = 10.0
-content_margin_bottom = 6.0
-bg_color = Color(0.28, 0.65, 0.49, 0.43)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_preset_list"]
-content_margin_left = 4.0
-content_margin_top = 3.0
-content_margin_right = 4.0
-content_margin_bottom = 3.0
-bg_color = Color(0.016, 0.037, 0.036, 0.42)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.8, 0.92, 0.86, 0.2)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
 
 [sub_resource type="Environment" id="Environment_preview"]
 background_mode = 1
@@ -109,13 +23,13 @@ near = 0.04
 fov = 42.0
 
 [node name="Panel" type="PanelContainer" parent="."]
+theme = ExtResource("caramel")
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_controls")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_background")
 
 [node name="Margins" type="MarginContainer" parent="Panel"]
@@ -134,11 +48,9 @@ layout_mode = 2
 
 [node name="TitlePanel" type="PanelContainer" parent="Panel/Margins/Layout/Header"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
 
 [node name="Title" type="Label" parent="Panel/Margins/Layout/Header/TitlePanel"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.95, 0.88, 1)
 theme_override_font_sizes/font_size = 24
 text = "小猫皮肤编辑器"
 
@@ -149,9 +61,9 @@ mouse_filter = 2
 
 [node name="ClosePanel" type="PanelContainer" parent="Panel/Margins/Layout/Header"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
 
 [node name="Close" type="Button" parent="Panel/Margins/Layout/Header/ClosePanel"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(66, 30)
 layout_mode = 2
@@ -198,7 +110,6 @@ mouse_default_cursor_shape = 3
 [node name="ToolsPanel" type="PanelContainer" parent="Panel/Margins/Layout/WorkArea"]
 custom_minimum_size = Vector2(258, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
 
 [node name="ToolLayout" type="VBoxContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel"]
 layout_mode = 2
@@ -220,6 +131,7 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Brush" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/StrokeTools"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -228,6 +140,7 @@ button_pressed = true
 text = "画笔"
 
 [node name="Erase" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/StrokeTools"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -271,6 +184,7 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Undo" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/History"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -278,6 +192,7 @@ disabled = true
 text = "撤销"
 
 [node name="Redo" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/History"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -289,12 +204,14 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Clear" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ResetTools"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "清空涂层"
 
 [node name="ResetView" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ResetTools"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -302,21 +219,19 @@ text = "重置视角"
 
 [node name="PresetHeading" type="Label" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.87, 0.8, 1)
 text = "皮肤预设"
 
 [node name="PresetPanel" type="PanelContainer" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools"]
 custom_minimum_size = Vector2(0, 94)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_preset_list")
 
 [node name="PresetList" type="ItemList" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/PresetPanel"]
+theme_override_colors/font_color = Color(0.32,0.16,0.09,1)
+theme_override_colors/font_selected_color = Color(1,0.96,0.86,1)
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 88)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_background")
-theme_override_styles/selected = SubResource("StyleBoxFlat_button_active")
-theme_override_styles/selected_focus = SubResource("StyleBoxFlat_button_active")
 allow_reselect = true
 fixed_icon_size = Vector2i(40, 40)
 text_overrun_behavior = 3
@@ -325,7 +240,6 @@ text_overrun_behavior = 3
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.7, 0.81, 0.78, 1)
 text = "暂无皮肤预设"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -335,12 +249,14 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Import" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ImportRow"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "导入到小猫"
 
 [node name="ImportPreset" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ImportRow"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -351,35 +267,35 @@ layout_mode = 2
 theme_override_constants/separation = 6
 
 [node name="Export" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ExportRow"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "导出到 PNG"
 
 [node name="ExportPreset" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout/ToolScroll/Tools/ExportRow"]
+script = ExtResource("jelly")
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 text = "导出到预设"
 
 [node name="Apply" type="Button" parent="Panel/Margins/Layout/WorkArea/ToolsPanel/ToolLayout"]
+script = ExtResource("jelly")
+theme_type_variation = &"Primary"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.94, 0.82, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_apply")
 text = "应用并返回"
 
 [node name="StatusPanel" type="PanelContainer" parent="Panel/Margins/Layout"]
 custom_minimum_size = Vector2(348, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_surface")
 
 [node name="Status" type="Label" parent="Panel/Margins/Layout/StatusPanel"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.70, 0.81, 0.78, 1)
 text = "左键绘制  ·  右键旋转  ·  滚轮缩放"
 text_overrun_behavior = 3
 

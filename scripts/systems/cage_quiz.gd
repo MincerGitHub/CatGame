@@ -89,10 +89,11 @@ func build_ui() -> void:
 	question_panel.name = "QuestionPanel"
 	overlay.add_child(question_panel)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#14212f")
-	style.border_color = Color("#b88a45")
+	question_panel.theme = preload("res://assets/ui/caramel.tres")
+	style.bg_color = Color("#48291ef7")
+	style.border_color = Color("#ffcf90")
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(16)
+	style.set_corner_radius_all(26)
 	style.content_margin_left = 24
 	style.content_margin_right = 24
 	style.content_margin_top = 20
@@ -116,7 +117,7 @@ func build_ui() -> void:
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		locks.add_child(label)
 		lock_labels.append(label)
-	progress_label = make_label("", 16, Color("#aebed0"))
+	progress_label = make_label("", 16, Color("#f1d5b7"))
 	header.add_child(progress_label)
 	card.add_child(HSeparator.new())
 	question_scroll = ScrollContainer.new()
@@ -134,26 +135,12 @@ func build_ui() -> void:
 	question_label.custom_minimum_size.y = 60
 	body.add_child(question_label)
 	for i in range(4):
-		var button := Button.new()
+		var button := preload("res://scripts/ui/jelly_button.gd").new()
 		button.name = "Answer%d" % (i + 1)
 		button.custom_minimum_size.y = 50
 		button.add_theme_font_size_override("font_size", 18)
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var button_style := StyleBoxFlat.new()
-		button_style.bg_color = Color("#202f40")
-		button_style.set_corner_radius_all(6)
-		button_style.content_margin_left = 14
-		button_style.content_margin_right = 14
-		button_style.content_margin_top = 10
-		button_style.content_margin_bottom = 10
-		button.add_theme_stylebox_override("normal", button_style)
-		var hover_style := button_style.duplicate() as StyleBoxFlat
-		hover_style.bg_color = Color("#30475e")
-		button.add_theme_stylebox_override("hover", hover_style)
-		var disabled_style := button_style.duplicate() as StyleBoxFlat
-		disabled_style.bg_color = Color("#1b2735")
-		button.add_theme_stylebox_override("disabled", disabled_style)
 		button.pressed.connect(submit_answer.bind(i))
 		body.add_child(button)
 		answer_buttons.append(button)
@@ -163,14 +150,15 @@ func build_ui() -> void:
 	var footer := VBoxContainer.new()
 	footer.add_theme_constant_override("separation", 8)
 	card.add_child(footer)
-	next_button = Button.new()
+	next_button = preload("res://scripts/ui/jelly_button.gd").new()
 	next_button.text = "选择答案后继续  →"
 	next_button.disabled = true
+	next_button.theme_type_variation = &"Primary"
 	next_button.custom_minimum_size.y = 44
 	next_button.add_theme_font_size_override("font_size", 18)
 	next_button.pressed.connect(next_question)
 	footer.add_child(next_button)
-	footer.add_child(make_label("鼠标或数字键 1–4 作答；Enter 进入下一题。", 15, Color("#aebed0")))
+	footer.add_child(make_label("鼠标或数字键 1–4 作答；Enter 进入下一题。", 15, Color("#f1d5b7")))
 	cache_ui_metrics(overlay)
 	get_viewport().size_changed.connect(queue_ui_resize)
 	question_panel.minimum_size_changed.connect(queue_ui_resize)
@@ -319,7 +307,7 @@ func show_question() -> void:
 			current_answer_index = i
 	awaiting_next = false
 	feedback_label.text = "答错不会清空已解开的锁。倒计时持续进行。"
-	feedback_label.add_theme_color_override("font_color", Color("#aebed0"))
+	feedback_label.add_theme_color_override("font_color", Color("#f1d5b7"))
 	next_button.disabled = true
 	next_button.text = "选择答案后继续  →"
 	progress_label.text = "第 %d / %d 题    已答对 %d / %d" % [answered_count + 1, MAX_QUESTIONS, correct_count, REQUIRED_CORRECT]
