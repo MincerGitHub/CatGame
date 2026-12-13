@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dbqcnjlp176sg" path="res://scenes/levels/prototype_objectives.tscn" id="5_js0vw"]
 [ext_resource type="PackedScene" path="res://scenes/levels/teacher_patrol_route.tscn" id="6_patrol"]
 [ext_resource type="PackedScene" path="res://scenes/tools/cat_toy_box/cat_toy_box.tscn" id="7_1qj2g"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="8_odond"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_js0vw"]
 sky_top_color = Color(0.38, 0.45, 0.55, 1)
@@ -173,3 +174,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.822169, 4.302554, 10.143603
 player_path = NodePath("../Cat")
 start_sign_path = NodePath("../LevelGeometry/RooftopCatHouse/StartSign")
 assistant_path = NodePath("../Teacher")
+
+[node name="PauseMenu" parent="." unique_id=1646614150 instance=ExtResource("8_odond")]
+visible = false
