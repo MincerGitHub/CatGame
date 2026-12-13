@@ -22,10 +22,10 @@ sky = SubResource("Sky_pyrxr")
 ambient_light_source = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_task_panel"]
-content_margin_left = 16.0
-content_margin_top = 12.0
-content_margin_right = 16.0
-content_margin_bottom = 13.0
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
 bg_color = Color(0.063, 0.094, 0.133, 0.94)
 border_width_left = 1
 border_width_top = 1
@@ -42,12 +42,12 @@ shadow_offset = Vector2(0, 3)
 
 [sub_resource type="Theme" id="Theme_task_panel"]
 CheckBox/colors/font_disabled_color = Color(0.94, 0.96, 0.99, 1)
-CheckBox/constants/h_separation = 10
-CheckBox/font_sizes/font_size = 18
+CheckBox/constants/h_separation = 6
+CheckBox/font_sizes/font_size = 14
 Label/colors/font_color = Color(0.66, 0.79, 0.9, 1)
-Label/font_sizes/font_size = 15
+Label/font_sizes/font_size = 13
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_task_panel")
-VBoxContainer/constants/separation = 6
+VBoxContainer/constants/separation = 2
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyrxr"]
 content_margin_left = 2.0
@@ -101,26 +101,33 @@ mouse_filter = 2
 layout_mode = 2
 text = "任务"
 
-[node name="cable" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=1745418549]
+[node name="mouse" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 disabled = true
-text = "啃断电线"
+text = "1. 鼠标送回猫窝（104）"
 
-[node name="mouse" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=1851557346]
+[node name="cable" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 disabled = true
-text = "偷走鼠标"
+text = "2. 找钥匙（西北实验室）"
 
-[node name="bell" type="CheckBox" parent="HUD/TaskPanel/Tasks" unique_id=2098212227]
+[node name="repair" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
 layout_mode = 2
 focus_mode = 0
 mouse_filter = 2
 disabled = true
-text = "触发铃声"
+text = "3. 维修教务系统（110）"
+
+[node name="bell" type="CheckBox" parent="HUD/TaskPanel/Tasks"]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+text = "4. 敲下课铃（值班室）"
 
 [node name="MPBarRoot" type="Control" parent="HUD" unique_id=2009873859]
 layout_mode = 3

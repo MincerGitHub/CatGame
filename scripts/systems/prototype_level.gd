@@ -1,11 +1,12 @@
 extends Node3D
 
-const CHEW_SECONDS := 2.0
-# Limit 3D pixel cost on high-DPI windows; CanvasLayer UI stays native resolution.
+const OBJECTIVE_KEYS := ["mouse", "cable", "repair", "bell"]
+# Cap 3D pixel cost using the physical window, independent of logical UI scaling.
 const MAX_3D_RENDER_HEIGHT := 1080.0
 
 var cat: CharacterBody3D
 var objectives := {}
+var quest: Node3D
 var game_state: Node
 var current_target := ""
 var hold_time := 0.0
@@ -39,7 +40,7 @@ func _ready() -> void:
 	var progress := ProgressBar.new()
 	progress.name = "ChewProgress"
 	progress.custom_minimum_size = Vector2(132, 14)
-	progress.max_value = CHEW_SECONDS
+	progress.max_value = 2.0
 	progress.step = 0.01
 	progress.show_percentage = false
 	progress.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -68,13 +69,9 @@ func _ready() -> void:
 	$Teacher.global_position = $LevelGeometry/TeacherSpawn.global_position
 	hiding_entrance = $LevelGeometry/HideEntrance.global_position
 	hiding_inside = $LevelGeometry/HideInside.global_position
-	for key in ["cable", "mouse", "bell"]:
+	for key in OBJECTIVE_KEYS:
 		objectives[key] = $Objectives.get_node(key)
-		if game_state.completed.has(key):
-			objectives[key].visible = false
-			objectives[key].collision_layer = 0
-	$Objectives/Exit.visible = false
-	$Objectives/Exit.collision_layer = 0
+	quest = $Objectives
 	build_result_ui()
 	cat.interact_pressed.connect(interact)
 	cat.noise_made.connect(func(location: Vector3, radius: float):
@@ -91,17 +88,19 @@ func _ready() -> void:
 	$Teacher.caught.connect(capture_cat)
 	$Teacher/TeacherVisual.capture_grabbed.connect(lift_captured_cat)
 	$Teacher/TeacherVisual.capture_finished.connect(begin_cage_quiz)
+	quest.setup(self)
 	update_task_panel()
 	$Teacher.set_physics_process(game_state.match_active)
 	task_panel.visible = game_state.match_active
 
 func update_3d_render_scale() -> void:
 	var viewport := get_viewport()
-	var height := maxf(viewport.get_visible_rect().size.y, 1.0)
+	var height := maxf(float(get_window().size.y), 1.0)
 	viewport.scaling_3d_scale = minf(1.0, MAX_3D_RENDER_HEIGHT / height)
 
 func _on_game_started() -> void:
 	safe_exit_reported = false
+	quest.refresh_state()
 	$Teacher.set_physics_process(true)
 	task_panel.show()
 	update_task_panel()
@@ -140,6 +139,17 @@ func update_task_panel() -> void:
 	for key in objectives:
 		var checkbox: CheckBox = task_panel.get_node("Tasks/" + key)
 		checkbox.set_pressed_no_signal(game_state.completed.has(key))
+	task_panel.get_node("Tasks/Title").text = "校园任务  %d / %d" % [game_state.completed.size(), OBJECTIVE_KEYS.size()]
+	var mouse_text := "1. 鼠标送回猫窝（104）"
+	if game_state.carrying_mouse:
+		mouse_text = "1. 叼着鼠标 → 送回猫窝"
+	task_panel.get_node("Tasks/mouse").text = mouse_text
+	var cable_text := "2. 找钥匙（西北实验室）"
+	if game_state.has_server_key:
+		cable_text = "2. 钥匙 → 打开服务器室"
+	if game_state.server_unlocked:
+		cable_text = "2. 咬断服务器电线"
+	task_panel.get_node("Tasks/cable").text = cable_text
 
 func _physics_process(_delta: float) -> void:
 	if not game_state.match_active or finished or capturing or cage_quiz.active:
@@ -154,47 +164,16 @@ func _process(delta: float) -> void:
 	var progress: ProgressBar = $HUD/ChewProgress
 	progress.hide()
 	if not game_state.match_active or finished or capturing or cage_quiz.active:
-		hold_time = 0.0
-		chew_noise_timer = 0.0
+		quest.suspend_interaction()
 		return
+	if game_state.all_objectives_completed():
+		end_game(true)
+		return
+	quest.tick(delta)
 	if cat.hiding:
 		current_target = "hiding"
-		hold_time = 0.0
-		chew_noise_timer = 0.0
-		return
-	current_target = ""
-	var closest := 1.6
-	for key in objectives:
-		if game_state.completed.has(key):
-			continue
-		var p: Vector3 = objectives[key].global_position
-		var distance := Vector2(p.x - cat.global_position.x, p.z - cat.global_position.z).length()
-		if distance < closest:
-			closest = distance
-			current_target = key
-	if Vector2(cat.global_position.x - hiding_entrance.x, cat.global_position.z - hiding_entrance.z).length() < 1.0 and current_target == "":
+	if current_target == "" and Vector2(cat.global_position.x - hiding_entrance.x, cat.global_position.z - hiding_entrance.z).length() < 1.0 and absf(cat.global_position.y - hiding_entrance.y) < 1.0:
 		current_target = "hiding"
-	if current_target == "cable" and Input.is_physical_key_pressed(KEY_E):
-		hold_time += delta
-		chew_noise_timer -= delta
-		if chew_noise_timer <= 0:
-			play_sound(preload("res://assets/audio/chew.wav"), cat.global_position)
-			emit_noise(cat.global_position, 4.5)
-			chew_noise_timer = 0.7
-		progress.value = hold_time
-		if hold_time >= CHEW_SECONDS:
-			complete_objective("cable")
-		else:
-			var camera := get_viewport().get_camera_3d()
-			var point: Vector3 = objectives["cable"].global_position + Vector3.UP * 0.45
-			progress.position = camera.unproject_position(point) - Vector2(progress.size.x * 0.5, progress.size.y)
-			progress.visible = not camera.is_position_behind(point)
-	else:
-		hold_time = 0.0
-		chew_noise_timer = 0.0
-		progress.value = 0.0
-	if game_state.completed.size() == 3:
-		end_game(true)
 
 func interact() -> void:
 	if not game_state.match_active or finished or capturing or cage_quiz.active:
@@ -203,22 +182,19 @@ func interact() -> void:
 		cat.hiding = not cat.hiding
 		cat.global_position = hiding_inside if cat.hiding else hiding_entrance
 		cat.velocity = Vector3.ZERO
-	elif current_target in ["mouse", "bell"]:
-		complete_objective(current_target)
+	else:
+		quest.interact()
 
 func complete_objective(key: String) -> void:
-	if not game_state.match_active or finished or capturing or cage_quiz.active or game_state.completed.has(key):
+	if key not in OBJECTIVE_KEYS or not game_state.match_active or finished or capturing or cage_quiz.active or game_state.completed.has(key):
 		return
 	game_state.complete_objective(key)
 	var object: Node3D = objectives[key]
-	emit_noise(object.global_position, 9.0 if key == "bell" else 5.0)
-	var sound: AudioStream = preload("res://assets/audio/bell.wav") if key == "bell" else (preload("res://assets/audio/chew.wav") if key == "cable" else preload("res://assets/audio/pickup.wav"))
-	play_sound(sound, object.global_position)
-	object.visible = false
-	object.collision_layer = 0
-	var trace := box($Objectives, "Trace", Vector3(0.4, 0.06, 0.4), Vector3(object.position.x, 0.05, object.position.z), Color.ORANGE_RED)
-	trace.collision_layer = 0
-	trace.add_to_group("traces")
+	var location: Vector3 = quest.get_node("delivery").global_position if key == "mouse" else object.global_position
+	emit_noise(location, 9.0 if key == "bell" else 5.0)
+	var sound: AudioStream = preload("res://assets/audio/class_end_bell.mp3") if key == "bell" else (preload("res://assets/audio/chew.wav") if key == "cable" else preload("res://assets/audio/pickup.wav"))
+	play_sound(sound, location)
+	quest.mark_completed(key)
 	update_task_panel()
 
 func play_sound(stream: AudioStream, location: Vector3, volume: float = -5.0) -> void:
@@ -334,7 +310,7 @@ func end_game(won: bool, reason: String = "") -> void:
 	cat.controls_enabled = false
 	$Teacher.set_physics_process(false)
 	game_state.finish_match("完成任务" if won else reason)
-	result_detail.text = "三个任务全部完成！" if won else "Game Over\n" + reason
+	result_detail.text = "四个任务全部完成！" if won else "Game Over\n" + reason
 	result_label.text = "成功" if won else "失败"
 	task_panel.visible = false
 	result_overlay.visible = true

@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Base"]
+albedo_color = Color(0.550000, 0.340000, 0.090000, 1.000000)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Dome"]
+albedo_color = Color(0.750000, 0.800000, 0.840000, 1.000000)
+metallic = 0.85
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Button"]
+albedo_color = Color(0.160000, 0.180000, 0.210000, 1.000000)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="Mesh1"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.025
+radial_segments = 24
+material = SubResource("Base")
+
+[sub_resource type="CylinderMesh" id="Mesh2"]
+top_radius = 0.087
+bottom_radius = 0.087
+height = 0.017
+radial_segments = 24
+material = SubResource("Dome")
+
+[sub_resource type="SphereMesh" id="Mesh3"]
+radius = 0.083
+height = 0.166
+radial_segments = 24
+rings = 12
+material = SubResource("Dome")
+
+[sub_resource type="CylinderMesh" id="Mesh4"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.038
+radial_segments = 24
+material = SubResource("Button")
+
+[sub_resource type="CylinderMesh" id="Mesh5"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.014
+radial_segments = 24
+material = SubResource("Dome")
+
+[node name="QuestBell" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.012500, 0.000000)
+mesh = SubResource("Mesh1")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.034000, 0.000000)
+mesh = SubResource("Mesh2")
+
+[node name="BellDome" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.047000, 0.000000)
+scale = Vector3(1.000000, 0.900000, 1.000000)
+mesh = SubResource("Mesh3")
+
+[node name="Stem" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.127000, 0.000000)
+mesh = SubResource("Mesh4")
+
+[node name="PressButton" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.153000, 0.000000)
+mesh = SubResource("Mesh5")

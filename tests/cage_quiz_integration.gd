@@ -116,6 +116,7 @@ func run(tree: SceneTree) -> Dictionary:
 	await wait_for_escape(tree, quiz)
 	check(not quiz.active and not game.finished, "second escape works")
 	game.complete_objective("cable")
+	game.complete_objective("repair")
 	game.complete_objective("bell")
 	game._process(0.016)
 	check(game.finished and game.result_label.text == "成功", "task victory works after escape")

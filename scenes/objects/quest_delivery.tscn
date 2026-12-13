@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+albedo_color = Color(0.160000, 0.320000, 0.310000, 1.000000)
+metallic = 0
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Edge"]
+albedo_color = Color(0.420000, 0.670000, 0.560000, 1.000000)
+metallic = 0
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Paw"]
+albedo_color = Color(0.850000, 0.910000, 0.740000, 1.000000)
+metallic = 0
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="Mesh1"]
+top_radius = 0.48
+bottom_radius = 0.48
+height = 0.018
+radial_segments = 24
+material = SubResource("Mat")
+
+[sub_resource type="TorusMesh" id="Mesh2"]
+inner_radius = 0.445
+outer_radius = 0.465
+rings = 24
+ring_segments = 12
+material = SubResource("Edge")
+
+[sub_resource type="SphereMesh" id="Mesh3"]
+radius = 0.105
+height = 0.21
+radial_segments = 24
+rings = 12
+material = SubResource("Paw")
+
+[sub_resource type="SphereMesh" id="Mesh4"]
+radius = 0.043
+height = 0.086
+radial_segments = 24
+rings = 12
+material = SubResource("Paw")
+
+[sub_resource type="SphereMesh" id="Mesh5"]
+radius = 0.043
+height = 0.086
+radial_segments = 24
+rings = 12
+material = SubResource("Paw")
+
+[sub_resource type="SphereMesh" id="Mesh6"]
+radius = 0.043
+height = 0.086
+radial_segments = 24
+rings = 12
+material = SubResource("Paw")
+
+[sub_resource type="SphereMesh" id="Mesh7"]
+radius = 0.043
+height = 0.086
+radial_segments = 24
+rings = 12
+material = SubResource("Paw")
+
+[node name="QuestDelivery" type="Node3D"]
+
+[node name="DeliveryMat" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.009000, 0.000000)
+mesh = SubResource("Mesh1")
+
+[node name="MatEdge" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.015000, 0.000000)
+scale = Vector3(1.000000, 0.450000, 1.000000)
+mesh = SubResource("Mesh2")
+
+[node name="PawPad" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.021000, 0.070000)
+scale = Vector3(1.000000, 0.035000, 0.900000)
+mesh = SubResource("Mesh3")
+
+[node name="PawToe1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.130000, 0.021000, -0.055000)
+scale = Vector3(1.000000, 0.080000, 1.150000)
+mesh = SubResource("Mesh4")
+
+[node name="PawToe2" type="MeshInstance3D" parent="."]
+position = Vector3(-0.050000, 0.021000, -0.120000)
+scale = Vector3(1.000000, 0.080000, 1.150000)
+mesh = SubResource("Mesh5")
+
+[node name="PawToe3" type="MeshInstance3D" parent="."]
+position = Vector3(0.050000, 0.021000, -0.120000)
+scale = Vector3(1.000000, 0.080000, 1.150000)
+mesh = SubResource("Mesh6")
+
+[node name="PawToe4" type="MeshInstance3D" parent="."]
+position = Vector3(0.130000, 0.021000, -0.055000)
+scale = Vector3(1.000000, 0.080000, 1.150000)
+mesh = SubResource("Mesh7")
+
+[node name="DeliveryLabel" type="Label3D" parent="."]
+position = Vector3(0.000000, 0.026000, 0.300000)
+pixel_size = 0.003
+font_size = 28
+rotation = Vector3(-1.570796, 0.000000, 0.000000)
+modulate = Color(0.870000, 0.980000, 0.890000, 1.000000)
+text = "鼠标放这里"
+outline_size = 0

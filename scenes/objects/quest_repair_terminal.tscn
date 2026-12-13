@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.035000, 0.050000, 0.075000, 1.000000)
+metallic = 0.35
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Screen"]
+albedo_color = Color(0.025000, 0.100000, 0.150000, 1.000000)
+metallic = 0.05
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.025000, 0.100000, 0.150000, 1.000000)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="Accent"]
+albedo_color = Color(0.080000, 0.720000, 0.920000, 1.000000)
+metallic = 0.1
+roughness = 0.4
+emission_enabled = true
+emission = Color(0.080000, 0.720000, 0.920000, 1.000000)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="BoxMesh" id="Mesh1"]
+size = Vector3(0.480000, 0.300000, 0.018000)
+material = SubResource("Frame")
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+size = Vector3(0.450000, 0.272000, 0.004000)
+material = SubResource("Screen")
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+size = Vector3(0.420000, 0.003000, 0.002000)
+material = SubResource("Accent")
+
+[node name="QuestRepairTerminal" type="Node3D"]
+
+[node name="MonitorFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.000000, 0.000000)
+mesh = SubResource("Mesh1")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.000000, 0.011000)
+mesh = SubResource("Mesh2")
+
+[node name="HeaderAccent" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.071000, 0.014000)
+mesh = SubResource("Mesh3")
+
+[node name="TerminalTitle" type="Label3D" parent="."]
+position = Vector3(0.000000, 0.106000, 0.015000)
+pixel_size = 0.0016
+font_size = 24
+modulate = Color(0.720000, 0.940000, 1.000000, 1.000000)
+text = "SDUCS  /  SERVICES"
+outline_size = 0
+
+[node name="Status" type="Label3D" parent="."]
+position = Vector3(0.000000, -0.006000, 0.015000)
+pixel_size = 0.0023
+font_size = 24
+modulate = Color(1.000000, 0.520000, 0.380000, 1.000000)
+text = "教务系统\n连接中断"
+outline_size = 0
+
+[node name="TerminalHint" type="Label3D" parent="."]
+position = Vector3(0.000000, -0.110000, 0.015000)
+pixel_size = 0.0018
+font_size = 20
+modulate = Color(0.350000, 0.950000, 0.730000, 1.000000)
+text = "[ E ]  恢复服务"
+outline_size = 0

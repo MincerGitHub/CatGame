@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Shell"]
+albedo_color = Color(0.100000, 0.120000, 0.160000, 1.000000)
+metallic = 0.2
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Buttons"]
+albedo_color = Color(0.180000, 0.210000, 0.260000, 1.000000)
+metallic = 0.15
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Wheel"]
+albedo_color = Color(0.025000, 0.030000, 0.040000, 1.000000)
+metallic = 0
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Accent"]
+albedo_color = Color(0.150000, 0.850000, 1.000000, 1.000000)
+metallic = 0.15
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.150000, 0.850000, 1.000000, 1.000000)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="SphereMesh" id="Mesh1"]
+radius = 0.06
+height = 0.12
+radial_segments = 24
+rings = 12
+material = SubResource("Shell")
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+size = Vector3(0.048000, 0.014000, 0.070000)
+material = SubResource("Buttons")
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+size = Vector3(0.048000, 0.014000, 0.070000)
+material = SubResource("Buttons")
+
+[sub_resource type="CylinderMesh" id="Mesh4"]
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.016
+radial_segments = 24
+material = SubResource("Wheel")
+
+[sub_resource type="BoxMesh" id="Mesh5"]
+size = Vector3(0.022000, 0.001500, 0.006000)
+material = SubResource("Accent")
+
+[sub_resource type="CylinderMesh" id="Mesh6"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.04
+radial_segments = 24
+material = SubResource("Wheel")
+
+[sub_resource type="CylinderMesh" id="Mesh7"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.05
+radial_segments = 24
+material = SubResource("Wheel")
+
+[sub_resource type="CylinderMesh" id="Mesh8"]
+top_radius = 0.003
+bottom_radius = 0.003
+height = 0.05
+radial_segments = 24
+material = SubResource("Wheel")
+
+[sub_resource type="BoxMesh" id="Mesh9"]
+size = Vector3(0.012000, 0.007000, 0.018000)
+material = SubResource("Buttons")
+
+[node name="QuestMouse" type="Node3D"]
+
+[node name="MouseBody" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.035000, 0.005000)
+scale = Vector3(1.000000, 0.580000, 1.530000)
+mesh = SubResource("Mesh1")
+
+[node name="LeftButton" type="MeshInstance3D" parent="."]
+position = Vector3(-0.026000, 0.061000, -0.035000)
+rotation = Vector3(-0.100000, 0.000000, 0.000000)
+mesh = SubResource("Mesh2")
+
+[node name="RightButton" type="MeshInstance3D" parent="."]
+position = Vector3(0.026000, 0.061000, -0.035000)
+rotation = Vector3(-0.100000, 0.000000, 0.000000)
+mesh = SubResource("Mesh3")
+
+[node name="ScrollWheel" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.071000, -0.045000)
+rotation = Vector3(0.000000, 0.000000, 1.570796)
+mesh = SubResource("Mesh4")
+
+[node name="Logo" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.069000, 0.036000)
+mesh = SubResource("Mesh5")
+
+[node name="CordLead" type="MeshInstance3D" parent="."]
+position = Vector3(0.000000, 0.014000, -0.098000)
+rotation = Vector3(1.570796, 0.000000, 0.000000)
+mesh = SubResource("Mesh6")
+
+[node name="CordBend" type="MeshInstance3D" parent="."]
+position = Vector3(0.018000, 0.008000, -0.128000)
+rotation = Vector3(1.570796, 0.000000, -0.700000)
+mesh = SubResource("Mesh7")
+
+[node name="CordTip" type="MeshInstance3D" parent="."]
+position = Vector3(0.032000, 0.008000, -0.168000)
+rotation = Vector3(1.570796, 0.000000, 0.100000)
+mesh = SubResource("Mesh8")
+
+[node name="UsbPlug" type="MeshInstance3D" parent="."]
+position = Vector3(0.034000, 0.009000, -0.199000)
+mesh = SubResource("Mesh9")

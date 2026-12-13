@@ -83,13 +83,18 @@ func run() -> void:
 	game._process(0.016)
 	check(game.current_target == "mouse", "mouse interaction range")
 	game.interact()
-	check(state.completed.has("mouse"), "objective completion")
+	check(state.carrying_mouse and not state.completed.has("mouse"), "mouse pickup starts carrying without completing delivery")
 	var portal: Node3D = game.get_node("LevelGeometry/RooftopCatHouse/CatPortal")
 	portal._transport(game.cat, portal.get_node("UpperArrival"))
 	await process_frame
 	check(not portal.ascent.is_empty(), "return portal starts rooftop ascent")
 	portal._finish_ascent()
 	check(game.cat.global_position.is_equal_approx(portal.get_node("UpperArrival").global_position), "return portal arrives at rooftop")
+	check(state.carrying_mouse, "portal return preserves carried mouse")
+	game.cat.global_position = game.quest.get_node("delivery").global_position + Vector3(0, 0, -0.65)
+	game._process(0.016)
+	game.interact()
+	check(state.completed.has("mouse") and not state.carrying_mouse, "mouse task completes only after delivery at cat home")
 	check(state.completed.has("mouse") and not game.objectives["mouse"].visible, "portal return keeps task progress")
 	game.cat.set_meta("cat_portal_ready_at", 0)
 	portal._random_transport(game.cat)
@@ -99,7 +104,7 @@ func run() -> void:
 		if game.cat.global_position.distance_to(arrival.global_position) < 0.1:
 			arrived = true
 	check(arrived and state.completed.has("mouse"), "rooftop portal reenters level without losing progress")
-	for objective in ["cable", "bell"]:
+	for objective in ["cable", "repair", "bell"]:
 		game.complete_objective(objective)
 	game._process(0.016)
 	game = await finish_and_return(game, true)
@@ -123,7 +128,7 @@ func run() -> void:
 	# Cover another start after failure, then another successful replay.
 	await start_from_sign(game)
 	check(state.completed.is_empty(), "third round after failure starts with clean progress")
-	for objective in ["cable", "mouse", "bell"]:
+	for objective in game.OBJECTIVE_KEYS:
 		game.complete_objective(objective)
 	game._process(0.016)
 	game = await finish_and_return(game, true)

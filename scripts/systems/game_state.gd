@@ -1,16 +1,31 @@
 extends Node
 
+const OBJECTIVE_KEYS := ["mouse", "cable", "repair", "bell"]
+
 var match_active := false
 var return_reason := ""
 var completed := {}
+var carrying_mouse := false
+var has_server_key := false
+var server_unlocked := false
 
 func begin_match() -> void:
 	completed.clear()
+	carrying_mouse = false
+	has_server_key = false
+	server_unlocked = false
 	match_active = true
 	return_reason = ""
 
 func complete_objective(key: String) -> void:
-	completed[key] = true
+	if key in OBJECTIVE_KEYS:
+		completed[key] = true
+
+func all_objectives_completed() -> bool:
+	for key in OBJECTIVE_KEYS:
+		if not completed.has(key):
+			return false
+	return true
 
 func finish_match(reason: String) -> void:
 	match_active = false

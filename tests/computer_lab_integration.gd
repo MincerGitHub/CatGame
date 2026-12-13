@@ -3,8 +3,6 @@ extends SceneTree
 var failures := 0
 
 func _initialize() -> void:
-	root.content_scale_size = Vector2i(1280,720)
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	call_deferred("run")
 
 func check(ok: bool, message: String) -> void:
@@ -87,14 +85,18 @@ func run() -> void:
 	check(await walk(cat,Vector3(-29.825,0.05,4.15),PI,Vector3(-29.825,0,15.8)), "cat walks through doorway and to back of room")
 	check(await walk(cat,Vector3(-30,0.05,11.75),-PI/2,Vector3(-16.3,0,11.75)), "cat crosses between rows")
 	cat.set_physics_process(false)
-	root.content_scale_size = Vector2i(2560,1440)
-	await tick(3)
-	game.update_3d_render_scale()
-	check(is_equal_approx(root.scaling_3d_scale,0.75), "1440p window limits 3D to 1080p")
-	check(root.get_visible_rect().size.y == 1440, "UI retains native viewport size")
-	root.content_scale_size = Vector2i(1280,720)
-	await tick(3)
-	game.update_3d_render_scale()
-	check(is_equal_approx(root.scaling_3d_scale,1.0), "720p window keeps full 3D resolution")
+	root.mode = Window.MODE_WINDOWED
+	var original_size := root.size
+	for window_size in [Vector2i(1280,720),Vector2i(1920,1080),Vector2i(2560,1440),Vector2i(2880,1920),Vector2i(3440,1440)]:
+		root.size = window_size
+		await tick(3)
+		var physical_height := float(root.size.y)
+		var logical_size := root.get_visible_rect().size
+		var expected_scale := minf(1.0,1080.0/physical_height)
+		check(is_equal_approx(root.scaling_3d_scale,expected_scale), "3D resolution cap follows physical window: " + str(window_size))
+		check(logical_size.x >= 1279.0 and logical_size.y >= 719.0 and minf(logical_size.x/1280.0,logical_size.y/720.0) < 1.002, "UI keeps its design size across resolutions: " + str(window_size))
+		var mp_panel: Control = game.get_node("HUD/MPBarRoot")
+		check(mp_panel.position.x >= 0 and mp_panel.position.y >= 0 and mp_panel.position.x + mp_panel.size.x <= logical_size.x and mp_panel.position.y + mp_panel.size.y <= logical_size.y, "MP panel remains on screen: " + str(window_size))
+	root.size = original_size
 	print("COMPUTER_LAB_FAILURES=",failures," TRIANGLES=",faces)
 	quit(failures)
