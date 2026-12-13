@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://62aie063y0lr" path="res://scripts/systems/college_geometry.gd" id="1_ukw5w"]
 [ext_resource type="Shader" uid="uid://diynpfgmegp48" path="res://assets/college/materials/corridor_marble.gdshader" id="2_kuqtn"]
 [ext_resource type="Shader" uid="uid://jj3fkxb7oflx" path="res://assets/college/materials/painted_wall.gdshader" id="3_7525o"]
-[ext_resource type="PackedScene" uid="uid://bqc4so2c535xa" path="res://assets/models/AED牌子/AED牌子.glb" id="3_d88pc"]
+[ext_resource type="PackedScene" uid="uid://otxamjf35knv" path="res://assets/models/AED牌子/AED牌子.glb" id="3_d88pc"]
 [ext_resource type="Shader" uid="uid://c37tn6r5tau2j" path="res://assets/college/materials/perforated_ceiling.gdshader" id="3_whr1e"]
 [ext_resource type="Material" uid="uid://defv03ysjq6jw" path="res://assets/college/materials/restroom_wall_tile.tres" id="4_6awp3"]
 [ext_resource type="PackedScene" uid="uid://gtvjt3ttjl3e" path="res://assets/models/垃圾桶/纹理.glb" id="4_qfj41"]
@@ -65,12 +65,14 @@
 [ext_resource type="PackedScene" uid="uid://defxv0g2bn0kq" path="res://assets/models/饮水机/饮水机-纹理-49550.glb" id="48_4fq4i"]
 [ext_resource type="PackedScene" uid="uid://dk4v0tcpn10e6" path="res://assets/models/铁柜/铁柜.glb" id="51_x6u17"]
 [ext_resource type="PackedScene" path="res://scenes/levels/east_corridor_lounge.tscn" id="57_w76qs"]
-[ext_resource type="PackedScene" uid="uid://b226hfqwovf0n" path="res://scenes/levels/computer_lab_furniture.tscn" id="58_rxlhl"]
+[ext_resource type="PackedScene" path="res://scenes/levels/computer_lab_furniture.tscn" id="58_rxlhl"]
 [ext_resource type="PackedScene" uid="uid://b0stcwhlbk3xx" path="res://assets/models/computer_lab/lab_desk_game.glb" id="61_3aokd"]
 [ext_resource type="PackedScene" path="res://scenes/levels/campus_wall_details.tscn" id="61_xy6yf"]
 [ext_resource type="Texture2D" uid="uid://dbske2fsmpgoo" path="res://assets/models/computer_lab/lab_desk_game_0.png" id="62_lua3b"]
+[ext_resource type="PackedScene" uid="uid://cqqyftfv2h4wg" path="res://assets/models/方向指示牌/方向指示牌-角落.glb" id="63_4goop"]
 [ext_resource type="Texture2D" uid="uid://bkj8fwhq6sjfw" path="res://assets/models/computer_lab/lab_desk_game_1.png" id="63_451f0"]
 [ext_resource type="Texture2D" uid="uid://vih4pfkigi0h" path="res://assets/models/computer_lab/lab_desk_game_2.png" id="64_hcf4k"]
+[ext_resource type="PackedScene" uid="uid://dyadyixljpp4m" path="res://assets/models/方向指示牌/方向指示牌-拐角.glb" id="64_i6qg1"]
 [ext_resource type="PackedScene" path="res://scenes/objects/lab_black_chair.tscn" id="65_yd55t"]
 [ext_resource type="PackedScene" uid="uid://c84082ognax6d" path="res://assets/models/computer_lab/black_chair_game.glb" id="66_80m3m"]
 [ext_resource type="PackedScene" uid="uid://d4hte6pvnama2" path="res://assets/models/讲台/讲台.glb" id="67_lua3b"]
@@ -78,7 +80,13 @@
 [ext_resource type="PackedScene" uid="uid://d3cerv7u8jhia" path="res://assets/models/室内铁柜/室内铁柜-纹理-22977.glb" id="73_lua3b"]
 [ext_resource type="PackedScene" uid="uid://en15df4v46m3" path="res://assets/models/门口竖显示屏/门口竖显示屏.glb" id="77_phrxr"]
 [ext_resource type="PackedScene" uid="uid://dlam1lpspcl77" path="res://assets/models/门口高植物/门口高植物.glb" id="78_tys62"]
-[ext_resource type="PackedScene" uid="uid://dxlb8l1jgw4s" path="res://assets/models/消火栓/消火栓.glb" id="79_qgb4j"]
+[ext_resource type="PackedScene" uid="uid://cjptcwww41hwv" path="res://assets/models/消火栓/消火栓.glb" id="79_qgb4j"]
+[ext_resource type="PackedScene" uid="uid://bx2ydyohlwdbo" path="res://assets/models/强电井/强电井.glb" id="80_i4e8f"]
+[ext_resource type="PackedScene" uid="uid://ch45lr6xr207f" path="res://assets/models/门禁刷卡机/门禁刷卡机.glb" id="81_phrxr"]
+[ext_resource type="PackedScene" uid="uid://cytn1dcnu67mp" path="res://assets/models/门牌/灰门牌.glb" id="82_qgb4j"]
+[ext_resource type="PackedScene" uid="uid://q0urye8ldsnr" path="res://assets/models/门牌/红门牌.glb" id="83_xmfsf"]
+[ext_resource type="PackedScene" uid="uid://yj51d54x8uxi" path="res://assets/models/电子门牌/电子门牌.glb" id="84_auaqm"]
+[ext_resource type="PackedScene" uid="uid://bbh5ncj4gwux8" path="res://assets/models/消防警报按钮/消防警报按钮.glb" id="87_6b4lk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kuqtn"]
 albedo_color = Color(0.8509804, 0.8235294, 0.72156864, 1)
@@ -33404,13 +33412,13 @@ transform = Transform3D(3.9835367, 0, 0, 0, 3.9835367, 0, 0, 0, 3.9835367, -51.9
 transform = Transform3D(-1.5, 0, 0.00019334554, 0, 1.5, 0, -0.00019334554, 0, -1.5, -6.2713933, 0.119999886, 16.23095)
 
 [node name="门口竖显示屏2" parent="走廊" unique_id=1582355341 instance=ExtResource("77_phrxr")]
-transform = Transform3D(0.0062187663, 0, 1.2469063, 0, 1.2469218, 0, -1.2469063, 0, 0.0062187663, -4.806808, 7.450581e-09, 24.193796)
+transform = Transform3D(0.006233316, 0, 1.2498236, 0, 1.2498391, 0, -1.2498236, 0, 0.006233316, -4.4687033, 0.061979413, 26.367287)
 
 [node name="门口高植物" parent="走廊" unique_id=919096189 instance=ExtResource("78_tys62")]
-transform = Transform3D(1.7357333, 0, 0, 0, 1.7357333, 0, 0, 0, 1.7357333, -4.534234, -1.1175871e-07, 7.67577)
+transform = Transform3D(3.3297188, 0, 0, 0, 3.3297188, 0, 0, 0, 3.3297188, -4.6435394, -0.058194987, 6.933097)
 
 [node name="消火栓2" parent="走廊" unique_id=960899982 instance=ExtResource("79_qgb4j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.060356, 7.450581e-09, -3.9351277)
+transform = Transform3D(-1.2785635, 0, -4.4711822e-08, 0, 1.2785635, 0, 1.1177557e-07, 0, -0.51144356, -43.615646, 0.1429283, 5.248337)
 
 [node name="AED牌子2Collider" type="StaticBody3D" parent="走廊" unique_id=1075000487]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.57854, 2.1296082, 9.4755335)
@@ -33441,6 +33449,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.670357, 0.89000005, -4.00
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="走廊/消火栓2Collider" unique_id=1664999067]
 shape = SubResource("BoxShape3D_utf3v")
+
+[node name="消火栓3" parent="走廊" unique_id=736464452 instance=ExtResource("79_qgb4j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.45673, 0.14728105, 36.553844)
+
+[node name="方向指示牌-角落2" parent="走廊" unique_id=795699588 instance=ExtResource("63_4goop")]
+transform = Transform3D(1.854, 0, 0, 0, 1.9210012, 0, 0, 0, 0.679, -81.767166, -1.051, 37.932)
+
+[node name="方向指示牌-拐角2" parent="走廊" unique_id=1193664524 instance=ExtResource("64_i6qg1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -52.080708, 1, 17.522257)
 
 [node name="实验室" type="Node3D" parent="." unique_id=1606685932]
 
@@ -44566,7 +44583,7 @@ metadata/_godot_ai_physics_v1 = {
 }
 
 [node name="补充_灭火器-纹理" parent="实验室" unique_id=649274680 instance=ExtResource("46_x6u17")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.837826, 4.723627e-08, 16.291517)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.837826, 4.723627e-08, 16.273037)
 
 [node name="korean_fire_extinguisher_01Collider" type="StaticBody3D" parent="实验室/补充_灭火器-纹理" unique_id=778642827]
 metadata/_godot_ai_physics_v1 = {
@@ -44914,3 +44931,55 @@ metadata/_godot_ai_physics_v1 = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.141079, -1.1175871e-07, 5.9685693)
 
 [node name="CampusWallDetails" parent="." unique_id=1225694533 instance=ExtResource("61_xy6yf")]
+
+[node name="强电井" parent="." unique_id=1859792651 instance=ExtResource("80_i4e8f")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59.487553, 0.24661481, -0.48339105)
+
+[node name="门禁刷卡机" parent="." unique_id=1321783069 instance=ExtResource("81_phrxr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59.534245, 1.551938, 1.0937355)
+
+[node name="实验室门牌" type="Node3D" parent="." unique_id=2071383960]
+transform = Transform3D(-0.8409258, 0, -6.715905e-08, 0, 0.8409256, 0, 8.0474784e-08, 0, -0.8409256, -7.271332, -0.17786646, 5.2862773)
+
+[node name="门牌" type="Node3D" parent="实验室门牌" unique_id=69429991]
+transform = Transform3D(-1.0863372, 0, 9.497062e-08, 0, 1.234731, 0, -1.03960154e-07, 0, -1.1891658, 49.96065, -0.3704193, 10.945087)
+
+[node name="灰门牌" parent="实验室门牌/门牌" unique_id=585188098 instance=ExtResource("82_qgb4j")]
+transform = Transform3D(0.90555423, 0, 0, 0, 0.8100006, 0, 0, 0, 0.99999946, 0.7751732, 0.48646057, -9.536743e-07)
+
+[node name="红门牌" parent="实验室门牌/门牌" unique_id=1206207885 instance=ExtResource("83_xmfsf")]
+transform = Transform3D(0.99127024, 0, 0, 0, 0.7801092, 0, 0, 0, 0.99999946, 0.1902237, 0.54971635, 0.0069868565)
+
+[node name="电子门牌" parent="实验室门牌/门牌" unique_id=790501115 instance=ExtResource("84_auaqm")]
+transform = Transform3D(0.99127024, 0, 0, 0, 0.7801092, 0, 0, 0, 0.99999946, -0.037319183, 0.5872508, -0.00222373)
+
+[node name="门牌2" type="Node3D" parent="实验室门牌" unique_id=398248944]
+transform = Transform3D(-0.9924006, 0, 9.497062e-08, 0, 1.2820419, 0, -9.497062e-08, 0, -1.1891658, 10.705356, 0.099895306, 10.941675)
+
+[node name="灰门牌" parent="实验室门牌/门牌2" unique_id=1274962502 instance=ExtResource("82_qgb4j")]
+
+[node name="红门牌" parent="实验室门牌/门牌2" unique_id=1097410786 instance=ExtResource("83_xmfsf")]
+transform = Transform3D(1.094656, 0, 0, 0, 0.96309716, 0, 0, 0, 1, -0.6459732, 0.07809362, 0.00698781)
+
+[node name="电子门牌" parent="实验室门牌/门牌2" unique_id=997515795 instance=ExtResource("84_auaqm")]
+transform = Transform3D(1.094656, 0, 0, 0, 0.96309716, 0, 0, 0, 1, -0.89723206, 0.124432355, -0.0022227764)
+
+[node name="门牌3" type="Node3D" parent="实验室门牌" unique_id=992958288]
+transform = Transform3D(-0.82819337, 0, 9.497062e-08, 0, 1.1124597, 0, -7.925634e-08, 0, -1.1891658, -14.01045, 0.188042, 10.933682)
+
+[node name="灰门牌" parent="实验室门牌/门牌3" unique_id=608953164 instance=ExtResource("82_qgb4j")]
+
+[node name="红门牌" parent="实验室门牌/门牌3" unique_id=397254358 instance=ExtResource("83_xmfsf")]
+transform = Transform3D(1.094656, 0, 0, 0, 0.96309716, 0, 0, 0, 1, -0.6459732, 0.07809362, 0.00698781)
+
+[node name="电子门牌" parent="实验室门牌/门牌3" unique_id=1421991196 instance=ExtResource("84_auaqm")]
+transform = Transform3D(1.094656, 0, 0, 0, 0.96309716, 0, 0, 0, 1, -0.3211398, 0.07057984, -0.0022227764)
+
+[node name="服务器室" parent="实验室门牌" unique_id=181630113 instance=ExtResource("83_xmfsf")]
+transform = Transform3D(0.99999994, 0, -7.1054274e-15, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="消防警报按钮2" parent="." unique_id=1939600121 instance=ExtResource("87_6b4lk")]
+transform = Transform3D(-1.23011, 0, -1.07539634e-07, 0, 1.23011, 0, 1.07539634e-07, 0, -1.23011, -37.82415, 0.1993326, 5.2506175)
+
+[node name="消防警报按钮3" parent="." unique_id=1711165028 instance=ExtResource("87_6b4lk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2273808, -0.2893247, 5.2850485)
