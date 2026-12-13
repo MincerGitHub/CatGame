@@ -25,8 +25,6 @@ var safe_exit_reported := false
 var capturing := false
 var capture_camera: Camera3D
 var capture_lift_tween: Tween
-var hiding_entrance := Vector3(-12, 0, 6.4)
-var hiding_inside := Vector3(-12, 0, 7.4)
 
 @onready var task_panel: PanelContainer = $HUD/TaskPanel
 @onready var mp_bar: ProgressBar = $HUD/MPBarRoot/MPPanel/Layout/Bar
@@ -67,8 +65,6 @@ func _ready() -> void:
 	cat.camera_pivot.rotation.y = PI
 	$LevelGeometry/RooftopCatHouse/StartSign.game_started.connect(_on_game_started)
 	$Teacher.global_position = $LevelGeometry/TeacherSpawn.global_position
-	hiding_entrance = $LevelGeometry/HideEntrance.global_position
-	hiding_inside = $LevelGeometry/HideInside.global_position
 	for key in OBJECTIVE_KEYS:
 		objectives[key] = $Objectives.get_node(key)
 	quest = $Objectives
@@ -170,20 +166,11 @@ func _process(delta: float) -> void:
 		end_game(true)
 		return
 	quest.tick(delta)
-	if cat.hiding:
-		current_target = "hiding"
-	if current_target == "" and Vector2(cat.global_position.x - hiding_entrance.x, cat.global_position.z - hiding_entrance.z).length() < 1.0 and absf(cat.global_position.y - hiding_entrance.y) < 1.0:
-		current_target = "hiding"
 
 func interact() -> void:
 	if not game_state.match_active or finished or capturing or cage_quiz.active:
 		return
-	if current_target == "hiding":
-		cat.hiding = not cat.hiding
-		cat.global_position = hiding_inside if cat.hiding else hiding_entrance
-		cat.velocity = Vector3.ZERO
-	else:
-		quest.interact()
+	quest.interact()
 
 func complete_objective(key: String) -> void:
 	if key not in OBJECTIVE_KEYS or not game_state.match_active or finished or capturing or cage_quiz.active or game_state.completed.has(key):

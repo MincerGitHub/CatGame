@@ -31560,12 +31560,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.12, 7)
 [node name="TeacherSpawn" type="Marker3D" parent="." unique_id=1331997275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.12, 0)
 
-[node name="HideEntrance" type="Marker3D" parent="." unique_id=1025493587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.05, 2)
-
-[node name="HideInside" type="Marker3D" parent="." unique_id=905841806]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.05, 3.1)
-
 [node name="RooftopCatHouse" type="Node3D" parent="." unique_id=2141850013]
 
 [node name="FloorWest" type="CSGBox3D" parent="RooftopCatHouse" unique_id=1622144648]
