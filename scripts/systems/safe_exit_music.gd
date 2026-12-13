@@ -6,6 +6,7 @@ const MUSIC_START_SECONDS := 17.8
 const MUSIC_VOLUME_DB := -8.0
 const FADE_OUT_SECONDS := 0.8
 
+var cats: Node3D
 var player: AudioStreamPlayer
 var sequence: Tween
 var fade: Tween
@@ -18,9 +19,9 @@ func _ready() -> void:
 	player.name = "Lacrimosa"
 	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	var stream: AudioStreamOggVorbis = preload("res://assets/audio/lacrimosa_karajan_1960.ogg").duplicate()
-	stream.loop = true
-	stream.loop_offset = MUSIC_START_SECONDS
+	stream.loop = false
 	player.stream = stream
+	player.finished.connect(finish_fall)
 	player.volume_db = MUSIC_VOLUME_DB
 	add_child(player)
 
@@ -60,9 +61,19 @@ func start_music() -> void:
 	if not valid_context():
 		return
 	player.volume_db = -40.0
+	cats = preload("res://scripts/systems/safe_exit_cats.gd").new()
+	get_viewport().get_camera_3d().add_child(cats)
 	player.play(MUSIC_START_SECONDS)
 	fade = create_tween()
+	fade.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	fade.tween_property(player, "volume_db", MUSIC_VOLUME_DB, 0.2)
+
+func finish_fall() -> void:
+	if not valid_context():
+		return
+	var level = context.get_ref()
+	stop()
+	level.end_game(false, "小猫掉出了院楼。")
 
 func announce() -> void:
 	if valid_context():
@@ -77,6 +88,10 @@ func mute_world_audio(node: Node) -> void:
 
 func stop() -> void:
 	context = null
+	if is_instance_valid(cats):
+		cats.hide()
+		cats.queue_free()
+	cats = null
 	if sequence:
 		sequence.kill()
 		sequence = null

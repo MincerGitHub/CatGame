@@ -9,4 +9,4 @@
 - Downloaded: 2026-12-07.
 - SHA-256: e269d8210b93f71393e814a6fc2a0138e84026e04cd76940beb26afd4cdcc20a
 - File: original, unmodified Ogg Vorbis, 210 seconds, 44.1 kHz stereo. Original metadata preserved.
-- In-game use: playback begins at 17.8 seconds, after a 0.5-second silence; runtime fade-in/out and looping are controlled by safe_exit_music.gd.
+- In-game use: after 0.5 seconds of silence, safe_exit_music.gd plays the recording once from 17.8 seconds to the end.
